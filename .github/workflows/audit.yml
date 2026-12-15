@@ -15,10 +15,15 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
+    # registry DNS 解析失敗時 pnpm 可能卡住超過 120 秒，限制執行時間避免佔住 runner
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       # 不填 version：讀 package.json 的 packageManager（pnpm@12.18.0）
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      # pnpm 11 起 verifyDepsBeforeRun 預設 install：pnpm run 會先完整安裝並跑 lifecycle scripts。這裡只審 lockfile，不需要安裝。
       - run: pnpm run deps:audit
+        env:
+          PNPM_CONFIG_VERIFY_DEPS_BEFORE_RUN: 'false'
