@@ -49,7 +49,7 @@
     "transform"
   ],
   "devDependencies": {
-    "@microsoft/api-extractor": "7.60.1",
+    "@microsoft/api-extractor": "7.61.0",
     "@types/node": "26.6.6",
     "@vitest/coverage-v8": "5.1.0",
     "lefthook": "2.2.1",
