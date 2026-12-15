@@ -38,6 +38,11 @@ pre-push:
   follow: true
   piped: true
   jobs:
+    # 依賴漏洞閘門，放第一個以便最快失敗。不加 --audit-level：預設 low，任何等級的公告都擋。
+    # 實測（2026-12-15）：--audit-level=high 會放過 minimatch 的 2 則 moderate；連不到 registry 時 exit 1（失敗即擋）。
+    # 只涵蓋已收進 GitHub 公告庫的公告；CVE-2026-140097（vite）未收錄，pnpm audit 對 vite 8.3.6 回報 0 則。
+    - name: audit
+      run: pnpm audit
     - name: tsc
       run: pnpm run tsc
     - name: build
