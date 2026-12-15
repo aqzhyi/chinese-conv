@@ -1,4 +1,4 @@
-# push 後的依賴漏洞偵測：每次 push、PR 與每日排程都跑 pnpm audit（與 .lefthook.yml 的 pre-push 同一道檢查）。
+# push 後的依賴漏洞偵測：每次 push、PR 與每日排程都跑 deps:audit（與 .lefthook.yml 的 pre-push 同一道檢查）。
 # 排程只在預設分支執行；public repo 連續 60 天沒有活動，GitHub 會自動停用排程（docs: events-that-trigger-workflows#schedule）。
 name: audit
 
@@ -21,4 +21,4 @@ jobs:
           persist-credentials: false
       # 不填 version：讀 package.json 的 packageManager（pnpm@12.18.0）
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - run: pnpm audit
+      - run: pnpm run deps:audit

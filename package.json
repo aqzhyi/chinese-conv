@@ -69,7 +69,8 @@
     "test:w": "vitest -w",
     "test:coverage": "vitest run --coverage",
     "prepublishOnly": "npm run build && npm run test",
-    "lint": "publint"
+    "lint": "publint",
+    "deps:audit": "pnpm install --frozen-lockfile --lockfile-only --ignore-scripts && pnpm audit"
   },
   "repository": {
     "type": "git",

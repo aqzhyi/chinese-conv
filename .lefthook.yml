@@ -38,11 +38,13 @@ pre-push:
   follow: true
   piped: true
   jobs:
-    # 依賴漏洞閘門，放第一個以便最快失敗。不加 --audit-level：預設 low，任何等級的公告都擋。
-    # 實測（2026-12-15）：--audit-level=high 會放過 minimatch 的 2 則 moderate；連不到 registry 時 exit 1（失敗即擋）。
+    # 依賴漏洞閘門（package.json 的 deps:audit），放第一個以便最快失敗。
+    # pnpm audit 只看 lockfile，所以先用 --frozen-lockfile --lockfile-only 擋住 package.json 與 lockfile 不一致（ERR_PNPM_OUTDATED_LOCKFILE）。
+    # 不加 --audit-level：預設 low，任何等級的公告都擋。實測（2026-12-15）：--audit-level=high 會放過 minimatch 的 2 則 moderate；連不到 registry 時 exit 1。
     # 只涵蓋已收進 GitHub 公告庫的公告；CVE-2026-140097（vite）未收錄，pnpm audit 對 vite 8.3.6 回報 0 則。
+    # pnpm-workspace.yaml 的 auditLevel、auditConfig.ignoreGhsas／ignoreCves 會靜默放寬這道閘門。
     - name: audit
-      run: pnpm audit
+      run: pnpm run deps:audit
     - name: tsc
       run: pnpm run tsc
     - name: build
